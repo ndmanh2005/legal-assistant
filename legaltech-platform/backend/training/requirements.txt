@@ -1,0 +1,7 @@
+# Install PyTorch first (CUDA wheel on GPU machines / Colab already has it; CPU: --index-url https://download.pytorch.org/whl/cpu).
+transformers>=4.48,<5
+peft>=0.14,<1
+accelerate>=1.2,<2
+safetensors>=0.4,<1
+sentencepiece>=0.2,<1
+hf_xet>=1.1,<2

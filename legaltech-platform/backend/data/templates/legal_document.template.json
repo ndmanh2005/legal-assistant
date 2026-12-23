@@ -1,0 +1,11 @@
+{
+  "number": "SO_HIEU_VAN_BAN",
+  "title": "TEN_VAN_BAN_VA_TRICH_YEU",
+  "issuer": "CO_QUAN_BAN_HANH",
+  "effective_date": "YYYY-MM-DD",
+  "effective_status": "GHI_RO_TINH_TRANG_DA_XAC_MINH",
+  "document_type": "Loai_van_ban",
+  "source_url": "https://duong-dan-van-ban-goc",
+  "note": "Pham_vi_trich_dan_va_thoi_diem_xac_minh_hieu_luc",
+  "content": "Chuong I\nDieu 1. Ten dieu\n1. Nguyen van khoan mot.\na) Nguyen van diem a."
+}

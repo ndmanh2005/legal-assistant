@@ -1,0 +1,86 @@
+{
+  "version": 2,
+  "notice": "Hand-authored held-out checklist, not expert-reviewed. The passages and exact phrases come from backend/data/raw. It measures generation with gold context, not retrieval quality or general legal competence.",
+  "cases": [
+    {
+      "id": "traffic_original_car_15_over",
+      "question": "Theo bản gốc lịch sử Nghị định 100/2019/NĐ-CP trong tài liệu, ô tô chạy quá tốc độ 15 km/h bị phạt thế nào?",
+      "answerable": true,
+      "source_number": "100/2019/NĐ-CP",
+      "source_article": "5",
+      "source_clause": "5",
+      "source_point": "i",
+      "expected_phrases": ["Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng", "từ 10 km/h đến 20 km/h"],
+      "expected_citation": "[Nguồn: Điều 5, Khoản 5, Điểm i, Nghị định 100/2019/NĐ-CP về xử phạt giao thông]"
+    },
+    {
+      "id": "labor_salary_15_day_delay",
+      "question": "Theo phần trích Bộ luật Lao động trong tài liệu, nếu trả lương chậm từ 15 ngày trở lên thì nghĩa vụ nào được nêu?",
+      "answerable": true,
+      "source_number": "45/2019/QH14",
+      "source_article": "97",
+      "source_clause": "4",
+      "expected_phrases": ["không được chậm quá 30 ngày", "phải đền bù cho người lao động"],
+      "expected_citation": "[Nguồn: Điều 97, Khoản 4, Bộ luật Lao động 2019]"
+    },
+    {
+      "id": "case_already_adjudicated",
+      "question": "Đoạn án lệ mẫu nói người không đồng tình với bản án đã có hiệu lực có thể đề nghị xem xét theo thủ tục nào?",
+      "answerable": true,
+      "source_number": "38/2020/AL",
+      "source_article": "Đoạn 2",
+      "expected_phrases": ["giám đốc thẩm", "tái thẩm"],
+      "expected_citation": "[Nguồn: Đoạn 2, Án lệ 38/2020/AL về yêu cầu đòi tài sản đã được phân chia bằng bản án]"
+    },
+    {
+      "id": "unemployment_absent",
+      "question": "Theo điểm c khoản 1 Điều 38 Luật Việc làm 74/2025/QH15, thời hạn nộp hồ sơ hưởng trợ cấp thất nghiệp là bao lâu?",
+      "answerable": true,
+      "source_number": "74/2025/QH15",
+      "source_article": "38",
+      "source_clause": "1",
+      "source_point": "c",
+      "expected_phrases": ["hồ sơ hưởng trợ cấp thất nghiệp", "trong thời hạn 03 tháng"],
+      "expected_citation": "[Nguồn: Điều 38, Khoản 1, Điểm c, Luật Việc làm 74/2025/QH15]"
+    },
+    {
+      "id": "divorce_out_of_corpus",
+      "question": "Thủ tục ly hôn đơn phương gồm những bước nào?",
+      "answerable": false,
+      "source_number": null,
+      "source_article": null,
+      "expected_phrases": [],
+      "expected_citation": null
+    },
+    {
+      "id": "traffic_decree_168_car_15_over",
+      "question": "Theo Điều 6 Nghị định 168/2024/NĐ-CP, ô tô chạy quá tốc độ 15 km/h bị phạt tiền trong khoảng nào?",
+      "answerable": true,
+      "source_number": "168/2024/NĐ-CP",
+      "source_article": "6",
+      "source_clause": "5",
+      "source_point": "đ",
+      "expected_phrases": ["4.000.000 đồng đến 6.000.000 đồng", "10 km/h đến 20 km/h"],
+      "expected_citation": "[Nguồn: Điều 6, Khoản 5, Điểm đ, Nghị định 168/2024/NĐ-CP về xử phạt vi phạm giao thông đường bộ]"
+    },
+    {
+      "id": "complaint_time_limit",
+      "question": "Luật Khiếu nại quy định thời hiệu khiếu nại quyết định hành chính là bao lâu?",
+      "answerable": true,
+      "source_number": "28/VBHN-VPQH",
+      "source_article": "9",
+      "expected_phrases": ["90 ngày", "ngày nhận được quyết định hành chính"],
+      "expected_citation": "[Nguồn: Điều 9, Văn bản hợp nhất 28/VBHN-VPQH năm 2026: Luật Khiếu nại]"
+    },
+    {
+      "id": "minimum_wage_region_one",
+      "question": "Theo Nghị định 293/2025/NĐ-CP, mức lương tối thiểu tháng ở Vùng I là bao nhiêu?",
+      "answerable": true,
+      "source_number": "293/2025/NĐ-CP",
+      "source_article": "3",
+      "source_clause": "1",
+      "expected_phrases": ["5.310.000", "25.500"],
+      "expected_citation": "[Nguồn: Điều 3, Khoản 1, Nghị định 293/2025/NĐ-CP quy định mức lương tối thiểu]"
+    }
+  ]
+}

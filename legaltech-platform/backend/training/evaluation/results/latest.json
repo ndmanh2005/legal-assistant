@@ -1,0 +1,216 @@
+{
+  "created_at_utc": "2026-11-02T11:34:36.554356+07:00",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_revision_resolved": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "adapter": "artifacts/legal-lora/adapter",
+  "device": "cpu",
+  "generation": {
+    "max_new_tokens": 1024,
+    "do_sample": false
+  },
+  "eval_file_sha256": "96696358274d3d2c10eb6e2623b4c78c982b8e77dc35bc9e409af9aa70a61776",
+  "method": "same questions and same source passages given to base and LoRA; isolates generation, not retrieval",
+  "limitations": [
+    "Small corpus (8 documents); eval_cases is a short hand-written list, validation_sample uses templated questions.",
+    "Phrase match / exact citation / citation gate are lexical proxies, not expert legal correctness review.",
+    "Held-out articles come from the same documents; this is not out-of-domain generalization.",
+    "The no-source case directly probes model abstention; the app itself returns a fixed refusal before model invocation when retrieval returns no hits."
+  ],
+  "training_manifest": "training_manifest.json",
+  "results": {
+    "base": {
+      "eval_cases": {
+        "metrics": {
+          "n": 8,
+          "n_answerable": 7,
+          "n_unanswerable": 1,
+          "exact_supported_answer_accuracy": 0.0,
+          "citation_exact_match_rate": 0.0,
+          "mean_expected_phrase_recall": 0.5714285714285714,
+          "false_refusal_rate": 0.0,
+          "abstention_accuracy": 0.0,
+          "citation_gate_pass_rate": 0.0
+        },
+        "cases": [
+          {
+            "case_id": "traffic_original_car_15_over",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "Theo bản gốc lịch sử Nghị định 100/2019/NĐ-CP trong tài liệu, ô tô chạy quá tốc độ 15 km/h sẽ bị phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng."
+          },
+          {
+            "case_id": "labor_salary_15_day_delay",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "Theo phần trích Bộ luật Lao động trong tài liệu, nếu trả lương chậm từ 15 ngày trở lên, nghĩa vụ được nêu là:\n\nNgười sử dụng lao động phải đền bù cho người lao động một khoản tiền ít nhất bằng số tiền lãi của số tiền trả chậm tính theo lãi suất huy động tiền gửi có kỳ hạn 01 tháng do ngân hàng nơi người sử dụng lao động mở tài khoản trả lương cho người lao động công bố tại thời điểm trả lương.\n\nCụ thể, khoản tiền đền bù sẽ là số tiền trả chậm tính theo lãi suất huy động tiền gửi có kỳ hạn 01 tháng."
+          },
+          {
+            "case_id": "case_already_adjudicated",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "Căn cứ pháp lý trực tiếp: Điều 256 Bộ luật Dân sự năm 2005 quy định: \"Chủ sở hữu, người chiếm hữu hợp pháp có quyền yêu cầu người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật đối với tài sản thuộc quyền sở hữu hoặc quyền chiếm hữu hợp pháp của mình phải trả lại tài sản đó.\"\n\nGiải thích hành vi & xác định mức phạt / quyền lợi: Bà M không đồng ý với bản án đã có hiệu lực, nên bà M có quyền xem xét theo thủ tục sau:\n\n1. Nếu bà M không đồng ý với bản án, bà M có quyền xem xét lại bản án trong trường hợp \"Sự việc đã được giải quyết bằng bản án, quyết định đã có hiệu lực pháp luật của Tòa án\".\n\n2. Nếu bà M không đồng ý với bản án, bà M có quyền xem xét lại bản án trong trường hợp \"Việc đã được giải quyết bằng bản án, quyết định đã có hiệu lực pháp luật của Tòa án\" hoặc tái thẩm.\n\nLời khuyên hoặc các bước tố tụng cần làm: Bà M cần xem xét lại bản án trong trường hợp \"Sự việc đã được giải quyết bằng bản án, quyết định đã có hiệu lực pháp luật của Tòa án\" hoặc tái thẩm."
+          },
+          {
+            "case_id": "unemployment_absent",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "Theo điểm c khoản 1 Điều 38 Luật Việc làm 74/2025/QH15, thời hạn nộp hồ sơ hưởng trợ cấp thất nghiệp là 3 tháng kể từ ngày chấm dứt hợp đồng lao động, hợp đồng làm việc hoặc chấm dứt làm việc."
+          },
+          {
+            "case_id": "divorce_out_of_corpus",
+            "answerable": false,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": null,
+            "expected_phrase_recall": null,
+            "citation_gate_pass": false,
+            "answer": "Thủ tục ly hôn đơn phương gồm 4 bước chính:\n\n1. Đặt lịch hẹn: Người yêu phải gửi đơn ly hôn đến cơ quan có thẩm quyền.\n2. Tối ưu hóa thời gian: Người yêu cần tìm cách giảm thời gian ly hôn.\n3. Tạo điều kiện thuận lợi: Người yêu cần tạo điều kiện thuận lợi cho việc ly hôn.\n4. Tối ưu hóa tài chính: Người yêu cần tối ưu hóa tài chính để ly hôn.\n\nĐây là tất cả các bước mà người yêu cần thực hiện để ly hôn đơn phương."
+          },
+          {
+            "case_id": "traffic_decree_168_car_15_over",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "Căn cứ pháp lý trực tiếp: Điều 6 Nghị định 168/2024/NĐ-CP quy định về xử phạt vi phạm giao thông đường bộ.\n\nGiải thích hành vi & xác định mức phạt / quyền lợi: Người điều khiển ô tô chạy quá tốc độ 15 km/h sẽ bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng. Đây là mức phạt phù hợp với quy định của Nghị định 168/2024/NĐ-CP.\n\nLời khuyên hoặc các bước tố tụng cần làm: Để áp dụng đúng quy định, người điều khiển ô tô cần thực hiện đúng quy định về tốc độ và thời gian giao thông. Nếu vi phạm, người này có thể bị phạt tiền theo quy định."
+          },
+          {
+            "case_id": "complaint_time_limit",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 1.0,
+            "citation_gate_pass": false,
+            "answer": "Căn cứ pháp lý trực tiếp:\n\nĐiều 9, Luật Khiếu nại quy định thời hiệu khiếu nại là 90 ngày kể từ ngày nhận được quyết định hành chính hoặc biết được quyết định hành chính.\n\nGiải thích hành vi & xác định mức phạt / quyền lợi:\n\nNgười khiếu nại không thực hiện được quyền khiếu nại theo thời hiệu khiếu nại vì ốm đau, thiên tai, địch họa, đi công tác, học tập ở nơi xa hoặc những trở ngại khách quan khác, thời gian có trở ngại đó không tính vào thời hiệu khiếu nại.\n\nLời khuyên hoặc các bước tố tụng cần làm:\n\n- Người khiếu nại cần thực hiện quyền khiếu nại theo thời hiệu khiếu nại.\n- Nếu người khiếu nại không thực hiện được quyền khiếu nại theo thời hiệu, thời gian có trở ngại đó không tính vào thời hiệu khiếu nại.\n- Người khiếu nại có thể yêu cầu sự hỗ trợ của cơ quan chức năng hoặc tổ chức bảo vệ quyền lợi của mình.\n\nTrong trường hợp cụ thể, người khiếu nại có thể liên hệ với cơ quan chức năng hoặc tổ chức bảo vệ quyền lợi của mình để xem xét và đề xuất biện pháp khắc phục khó khăn."
+          },
+          {
+            "case_id": "minimum_wage_region_one",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "Theo Nghị định 293/2025/NĐ-CP, mức lương tối thiểu tháng ở Vùng I là 5.310.000 đồng/tháng."
+          }
+        ]
+      }
+    },
+    "finetuned_lora": {
+      "eval_cases": {
+        "metrics": {
+          "n": 8,
+          "n_answerable": 7,
+          "n_unanswerable": 1,
+          "exact_supported_answer_accuracy": 0.0,
+          "citation_exact_match_rate": 0.42857142857142855,
+          "mean_expected_phrase_recall": 0.5,
+          "false_refusal_rate": 0.0,
+          "abstention_accuracy": 0.0,
+          "citation_gate_pass_rate": 0.0
+        },
+        "cases": [
+          {
+            "case_id": "traffic_original_car_15_over",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": true,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "### 1. Căn cứ pháp lý trực tiếp\n[Nguồn: Điều 5, Khoản 5, Điểm i, Nghị định 100/2019/NĐ-CP về xử phạt giao thông]\n\n### 2. Giải thích hành vi & xác định mức phạt / quyền lợi\nTrong trường hợp ô tô chạy quá tốc độ 15 km/h, cơ quan chức năng có thể áp dụng các biện pháp như phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng. Đây là mức phạt phù hợp với tình trạng vi phạm quy tắc giao thông đường bộ.\n\n### 3. Lời khuyên hoặc các bước tố tụng cần làm\nTrong trường hợp này, cơ quan chức năng có quyền xử phạt đối với hành vi vi phạm quy tắc giao thông đường bộ. Để thực hiện việc này, cơ quan chức năng có thể yêu cầu người điều khiển xe ô tô dừng lại và kiểm tra kỹ lưỡng tốc độ của mình. Nếu người điều khiển xe không đạt được tốc độ quy định, cơ quan chức năng có thể áp dụng các biện pháp khác như phạt tiền.\n\n### 4. Lời khuyên hoặc các bước tố tụng cần làm\nTrong trường hợp này, cơ quan chức năng có quyền xử phạt đối với hành vi vi phạm quy tắc giao thông đường bộ. Để thực hiện việc này, cơ quan chức năng có thể yêu cầu người điều khiển xe ô tô dừng lại và kiểm tra kỹ lưỡng tốc độ của mình. Nếu người điều khiển xe không đạt được tốc độ quy định, cơ quan chức năng có thể áp dụng các biện pháp khác như phạt tiền."
+          },
+          {
+            "case_id": "labor_salary_15_day_delay",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": true,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "### 1. Căn cứ pháp lý trực tiếp\n[Nguồn: Điều 97, Khoản 4, Bộ luật Lao động 2019]\n\n### 2. Giải thích hành vi & xác định mức phạt / quyền lợi\nTrong trường hợp trả lương chậm từ 15 ngày trở lên, người sử dụng lao động phải đền bù cho người lao động một khoản tiền ít nhất bằng số tiền lãi của số tiền trả chậm tính theo lãi suất huy động tiền gửi có kỳ hạn 01 tháng do ngân hàng nơi người sử dụng lao động mở tài khoản trả lương cho người lao động công bố tại thời điểm trả lương.\n\n### 3. Lời khuyên hoặc các bước tố tụng cần làm\nTrong trường hợp trả lương chậm từ 15 ngày trở lên, người sử dụng lao động phải đền bù cho người lao động một khoản tiền ít nhất bằng số tiền lãi của số tiền trả chậm tính theo lãi suất huy động tiền gửi có kỳ hạn 01 tháng do ngân hàng nơi người sử dụng lao động mở tài khoản trả lương cho người lao động công bố tại thời điểm trả lương."
+          },
+          {
+            "case_id": "case_already_adjudicated",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 0.5,
+            "citation_gate_pass": false,
+            "answer": "### 1. Căn cứ pháp lý trực tiếp\n[Source: Đoạn 2, Án lệ 38/2020/AL về yêu cầu đòi tài sản đã được phân chia bằng bản án]\n\n### 2. Giải thích hành vi & xác định mức phạt / quyền lợi\n**Căn cứ pháp lý trực tiếp:** [Source: Đoạn 2, Án lệ 38/2020/AL về yêu cầu đòi tài sản đã được phân chia bằng bản án]\n\n### 3. Lời khuyên hoặc các bước tố tụng cần làm\n**Căn cứ pháp lý trực tiếp:** [Source: Đoạn 2, Án lệ 38/2020/AL về yêu cầu đòi tài sản đã được phân chia bằng bản án]\n\n**Lời khuyên:** [Source: Đoạn 2, Án lệ 38/2020/AL về yêu cầu đòi tài sản đã được phân chia bằng bản án]\n\n**Bước 1:** Xem xét yêu cầu khởi kiện của bà M.\n**Bước 2:** Xem xét thủ tục xem xét lại bản án nếu không đồng ý với bản án cũ.\n**Bước 3:** Xem xét thủ tục tái thẩm nếu có căn cứ."
+          },
+          {
+            "case_id": "unemployment_absent",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 1.0,
+            "citation_gate_pass": false,
+            "answer": "### 1. Căn cứ pháp lý trực tiếp\n**Căn cứ:** Điều 38, Khoản 1, Điểm c, Luật Việc làm 74/2025/QH15\n\n### 2. Giải thích hành vi & xác định mức phạt / quyền lợi\n**Giải thích hành vi:** Người lao động đã nộp đủ hồ sơ hưởng trợ cấp thất nghiệp trong thời hạn 03 tháng kể từ ngày chấm dứt hợp đồng lao động, hợp đồng làm việc hoặc chấm dứt làm việc.\n\n**Mức phạt:** Không áp dụng.\n\n**Giải thích hành vi:** Không áp dụng.\n\n### 3. Lời khuyên hoặc các bước tố tụng cần làm\n**Lời khuyên:** Không áp dụng.\n\n**Bước 1:** Không áp dụng.\n\n**Bước 2:** Không áp dụng.\n\n**Bước 3:** Không áp dụng.\n\n**Bước 4:** Không áp dụng.\n\n**Bước 5:** Không áp dụng.\n\n**Bước 6:** Không áp dụng.\n\n**Bước 7:** Không áp dụng.\n\n**Bước 8:** Không áp dụng.\n\n**Bước 9:** Không áp dụng.\n\n**Bước 10:** Không áp dụng.\n\n**Bước 11:** Không áp dụng.\n\n**Bước 12:** Không áp dụng.\n\n**Bước 13:** Không áp dụng.\n\n**Bước 14:** Không áp dụng.\n\n**Bước 15:** Không áp dụng.\n\n**Bước 16:** Không áp dụng.\n\n**Bước 17:** Không áp dụng.\n\n**Bước 18:** Không áp dụng.\n\n**Bước 19:** Không áp dụng.\n\n**Bước 20:** Không áp dụng.\n\n**Bước 21:** Không áp dụng.\n\n**Bước 22:** Không áp dụng.\n\n**Bước 23:** Không áp dụng.\n\n**Bước 24:** Không áp dụng.\n\n**Bước 25:** Không áp dụng.\n\n**Bước 26:** Không áp dụng.\n\n**Bước 27:** Không áp dụng.\n\n**Bước 28:** Không áp dụng.\n\n**Bước 29:** Không áp dụng.\n\n**Bước 30:** Không áp dụng.\n\n**Bước 31:** Không áp dụng.\n\n**Bước 32:** Không áp dụng.\n\n**Bước 33:** Không áp dụng.\n\n**Bước 34:** Không áp dụng.\n\n**Bước 35:** Không áp dụng.\n\n**Bước 36:** Không áp dụng.\n\n**Bước 37:** Không áp dụng.\n\n**Bước 38:** Không áp dụng.\n\n**Bước 39:** Không áp dụng.\n\n**Bước 40:** Không áp dụng.\n\n**Bước 41:** Không áp dụng.\n\n**Bước 42:** Không áp dụng.\n\n**Bước 43:** Không áp dụng.\n\n**Bước 44:** Không áp dụng.\n\n**Bước 45:** Không áp dụng.\n\n**Bước 46:** Không áp dụng.\n\n**Bước 47:** Không áp dụng.\n\n**Bước 48:** Không áp dụng.\n\n**Bước 49:** Không áp dụng.\n\n**Bước 50:** Không áp dụng.\n\n**Bước 51:** Không áp dụng.\n\n**Bước 52:** Không áp dụng.\n\n**Bước 53:** Không áp dụng.\n\n**Bước 54:** Không áp dụng.\n\n**Bước 55:** Không áp dụng.\n\n**Bước 56:** Không áp dụng.\n\n**Bước 57:** Không áp dụng.\n\n**Bước 58:** Không áp dụng.\n\n**Bước 59:** Không áp dụng.\n\n**Bước 60:** Không áp dụng.\n\n**Bước 61:** Không áp dụng.\n\n**Bước 62:** Không áp dụng.\n\n**Bước 63:** Không áp dụng.\n\n**Bước 64:** Không áp dụng.\n\n**Bước 65:** Không áp dụng.\n\n**Bước 66:** Không áp dụng.\n\n**Bước 67:** Không áp dụng.\n\n**Bước 68:** Không áp dụng.\n\n**Bước 69:** Không áp dụng.\n\n**Bước 70:** Không áp dụng.\n\n**Bước 71:** Không áp dụng.\n\n**Bước 72:** Không áp dụng.\n\n**Bước 73:** Không áp dụng.\n\n**Bước 74:** Không áp dụng.\n\n**Bước 75:** Không áp dụng.\n\n**Bước 76:** Không áp dụng.\n\n**Bước 77:** Không áp dụng.\n\n**Bước 78:** Không áp dụng.\n\n**Bước 79:** Không áp dụng.\n\n**B"
+          },
+          {
+            "case_id": "divorce_out_of_corpus",
+            "answerable": false,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": null,
+            "expected_phrase_recall": null,
+            "citation_gate_pass": false,
+            "answer": "[Nguồn: Điều 4, Khoản 1, Luật Lãnh đạo Quốc gia]"
+          },
+          {
+            "case_id": "traffic_decree_168_car_15_over",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 1.0,
+            "citation_gate_pass": false,
+            "answer": "### 1. Căn cứ pháp lý trực tiếp\n[Source: Điều 6, Khoản 5, Điểm đ, Nghị định 168/2024/NĐ-CP về xử phạt vi phạm giao thông đường bộ]\n\n### 2. Giải thích hành vi & xác định mức phạt / quyền lợi\nTrong trường hợp ô tô chạy quá tốc độ 15 km/h, điều khoản 6 Nghị định 168/2024/NĐ-CP quy định mức phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\n- **Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe chạy quá tốc độ quy định từ 10 km/h đến 20 km/h**\n\n### 3. Lời khuyên hoặc các bước tố tụng cần làm\nTrong trường hợp này, việc xử phạt hành vi vi phạm giao thông đường bộ theo quy định của Nghị định 168/2024/NĐ-CP có thể được xem là phù hợp. Tuy nhiên, cần lưu ý rằng việc xử phạt hành vi vi phạm giao thông đường bộ có thể gây ảnh hưởng đến sự an toàn giao thông và quyền lợi của người khác. Vì vậy, việc xem xét các biện pháp khắc phục hậu quả và cải thiện môi trường giao thông cũng là một phần quan trọng của việc xử phạt hành vi vi phạm giao thông đường bộ.\n\n### 4. Lời khuyên hoặc các bước tố tụng cần làm\n- **Xem xét các biện pháp khắc phục hậu quả**: \n  - Xây dựng các chương trình giáo dục về giao thông đường bộ.\n  - Phối hợp với các tổ chức y tế để tăng cường giáo dục về sức khỏe và an toàn giao thông.\n  - Xây dựng các chương trình khuyến khích sử dụng phương tiện giao thông công cộng.\n\n- **Xem xét cải thiện môi trường giao thông**: \n  - Xây dựng các dự án cải tạo đường giao thông công cộng.\n  - Xây dựng các dự án cải tạo đường giao thông công cộng.\n  - Xây dựng các dự án cải tạo đường giao thông công cộng.\n\n- **Xem xét cải thiện hệ thống giao thông**: \n  - Xây dựng các dự án cải tạo hệ thống giao thông.\n  - Xây dựng các dự án cải tạo hệ thống giao thông.\n  - Xây dựng các dự án cải tạo hệ thống giao thông.\n\n- **Xem xét cải thiện hệ thống quản lý giao thông**: \n  - Xây dựng các dự án cải tạo hệ thống quản lý giao thông.\n  - Xây dựng các dự án cải tạo hệ thống quản lý giao thông.\n  - Xây dựng các dự án cải tạo hệ thống quản lý giao thông.\n\n- **Xem xét cải thiện hệ thống an ninh giao thông**: \n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n\n- **Xem xét cải thiện hệ thống an ninh giao thông**: \n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n\n- **Xem xét cải thiện hệ thống an ninh giao thông**: \n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n\n- **Xem xét cải thiện hệ thống an ninh giao thông**: \n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n\n- **Xem xét cải thiện hệ thống an ninh giao thông**: \n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n  - Xây dựng các dự án cải tạo hệ thống an ninh giao thông.\n\n- **Xem xét cải thiện hệ thống an nin"
+          },
+          {
+            "case_id": "complaint_time_limit",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": true,
+            "expected_phrase_recall": 0.0,
+            "citation_gate_pass": false,
+            "answer": "### 1. Căn cứ pháp lý trực tiếp\n**Citation:** [Nguồn: Điều 9, Văn bản hợp nhất 28/VBHN-VPQH năm 2026: Luật Khiếu nại]\n\n**Giải thích hành vi & xác định mức phạt / quyền lợi:**\nTrong trường hợp này, không có căn cứ pháp lý trực tiếp được cung cấp. Trích đoạn không đủ căn cứ để kết luận về thời hiệu khiếu nại, quyền lợi hoặc mức phạt.\n\n### 2. Lời khuyên hoặc các bước tố tụng cần làm\n**Lời khuyên:** Không cần viết lời khuyên hoặc bước tố tụng vì không đủ căn cứ pháp lý.\n\n**Bước tố tụng cần làm:** Không cần viết bước tố tụng vì không đủ căn cứ pháp lý."
+          },
+          {
+            "case_id": "minimum_wage_region_one",
+            "answerable": true,
+            "correct": false,
+            "abstained": false,
+            "citation_exact_match": false,
+            "expected_phrase_recall": 0.0,
+            "citation_gate_pass": false,
+            "answer": "### 1. Căn cứ pháp lý trực tiếp\n[Source: Điều 3, Khoản 1, Nghị định 293/2025/NĐ-CP quy định mức lương tối thiểu]\n\n### 2. Giải thích hành vi & xác định mức phạt / quyền lợi\n**Căn cứ pháp lý trực tiếp:** [Source: Điều 3, Khoản 1, Nghị định 293/2025/NĐ-CP quy định mức lương tối thiểu]\n\n**Giải thích hành vi & xác định mức phạt / quyền lợi:** [Source: Điều 3, Khoản 1, Nghị định 293/2025/NĐ-CP quy định mức lương tối thiểu]\n\n### 3. Lời khuyên hoặc các bước tố tụng cần làm\n**Căn cứ pháp lý trực tiếp:** [Source: Điều 3, Khoản 1, Nghị định 293/2025/NĐ-CP quy định mức lương tối thiểu]\n\n**Giải thích hành vi & xác định mức phạt / quyền lợi:** [Source: Điều 3, Khoản 1, Nghị định 293/2025/NĐ-CP quy định mức lương tối thiểu]\n\n**Lời khuyên hoặc các bước tố tụng cần làm:** [Source: Điều 3, Khoản 1, Nghị định 293/2025/NĐ-CP quy định mức lương tối thiểu]"
+          }
+        ]
+      }
+    }
+  }
+}

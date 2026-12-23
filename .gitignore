@@ -1,0 +1,52 @@
+# Local configuration and credentials
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/credentials.json
+
+# Dependencies, environments and build output
+**/.venv/
+**/.venv-*/
+**/venv/
+**/node_modules/
+**/.next/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.py[cod]
+**/*.tsbuildinfo
+**/test-results/
+**/playwright-report/
+**/.DS_Store
+**/Thumbs.db
+
+# Local databases and backups (the curated seed is included)
+**/*.db
+**/*.db-*
+**/*.sqlite3-*
+legaltech-platform/backend/artifacts/**
+!legaltech-platform/backend/artifacts/legal-lora/
+!legaltech-platform/backend/artifacts/legal-lora/training_manifest.json
+
+# Reproducible generated datasets and bundles
+legaltech-platform/backend/training/data/prepared*/
+legaltech-platform/backend/training/colab_bundle.zip
+legaltech-platform/backend/training/evaluation/results/evaluation-*.json
+legaltech-platform/backend/training/evaluation/results/runtime-smoke*.json
+legaltech-platform/backend/training/evaluation/results/retrieval-bm25-before-reingest.json
+legaltech-platform/backend/training/evaluation/results/retrieval-v5.json
+
+# Personal handover material and editor/automation instructions
+/BAN_GIAO_DO_AN_2.md
+/bao_cao/
+**/AGENTS.md
+**/.idea/
+**/.vscode/
+
+# Temporary files
+**/*.log
+**/*.tmp
+**/*.partial
+**/*.download

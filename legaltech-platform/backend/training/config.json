@@ -1,0 +1,31 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "method": "LoRA",
+  "seed": 42,
+  "validation_fraction": 0.2,
+  "min_train_examples": 50,
+  "max_length": 3072,
+  "epochs": 2,
+  "per_device_batch_size": 2,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 0.0002,
+  "warmup_ratio": 0.03,
+  "weight_decay": 0.0,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "gradient_checkpointing": true,
+  "output_dir": "artifacts/legal-lora",
+  "train_example_limit": null,
+  "validation_example_limit": 120
+}

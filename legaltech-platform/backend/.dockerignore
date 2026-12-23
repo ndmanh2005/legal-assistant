@@ -1,0 +1,9 @@
+.venv
+.venv-run
+__pycache__
+.pytest_cache
+.env
+*.db
+*.db-*
+data/sources
+artifacts/backups
