@@ -1,6 +1,6 @@
 # Chạy chatbot Pháp Điển
 
-Hướng dẫn cài đặt và vận hành trên máy cá nhân. Mã hiện tại: chunking legal-v3, SFT v5, citation gate v2. Giao diện web giữ nguyên; dependency bảo mật được vá và kiểm tra build riêng.
+Hướng dẫn cài đặt và vận hành trên máy cá nhân. Mã hiện tại: chunking legal-v3, SFT v5, citation gate v2. Frontend và backend được chạy bằng hai tiến trình riêng.
 
 ## Cài đặt và chạy
 
@@ -36,7 +36,7 @@ $env:LLM_PROVIDER = 'demo'       # finetuned để dùng LoRA
 .\.venv\Scripts\python.exe -m app.chat_cli --mode sources
 ```
 
-`/new`: chủ đề mới; `/sources`: trích nguồn; `/lora`: LoRA; `/exit`: thoát. Ba câu hỏi trước được giữ trong RAM để gửi lại làm ngữ cảnh. Web hiện có vẫn gửi lượt hỏi độc lập; không sửa giao diện/kết nối frontend để thêm chức năng mới.
+`/new`: chủ đề mới; `/sources`: trích nguồn; `/lora`: LoRA; `/exit`: thoát. Ba câu hỏi trước được giữ trong RAM để gửi lại làm ngữ cảnh. Giao diện web gửi từng câu hỏi độc lập. Client dòng lệnh gửi kèm tối đa ba câu hỏi trước.
 
 Kịch bản: hỏi `Chạy quá tốc độ 15km/h bị phạt bao nhiêu?`, bổ sung `Xe máy, ngày 01/10/2026`, rồi mở nguồn để đối chiếu. Dùng `/new` trước khi chuyển sang vấn đề khác. Một câu ngoài kho như thủ tục ly hôn phải được từ chối nếu không có nguồn qua grading. Khi chuyển sang `/lora`, đầu ra không đạt gate vẫn bị chặn.
 

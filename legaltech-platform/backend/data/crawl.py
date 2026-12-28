@@ -1,4 +1,4 @@
-"""Fetch a reviewed manifest of public HTML documents into the ingest schema."""
+"""Import HTML documents from a reviewed URL manifest."""
 import argparse
 import asyncio
 import hashlib

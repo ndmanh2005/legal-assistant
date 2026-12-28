@@ -1,4 +1,4 @@
-"""Shared query planning, grading, reranking and retrieval for runtime/evaluation."""
+"""Query expansion, relevance filtering and reranking shared by chat and evaluation."""
 from dataclasses import dataclass
 from app.schemas.document import SearchHit, SearchResponse
 from app.services.embeddings import normalize

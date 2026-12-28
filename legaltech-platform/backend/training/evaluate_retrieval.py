@@ -1,8 +1,4 @@
-"""Measure retrieval independently of generation on the hand-authored checklist.
-
-No model is loaded, no corpus is changed, and no training artifact is overwritten.
-Run: python -m training.evaluate_retrieval
-"""
+"""Evaluate the runtime retriever against labelled source references."""
 import argparse
 import asyncio
 import json

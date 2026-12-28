@@ -1,21 +1,7 @@
-"""Build a traceable, source-grounded SFT set for the Pháp Điển LoRA (v2).
+"""Prepare SFT v5 from legal passages, distractors and refusal examples.
 
-Design goals
-------------
-* **Train/inference parity**: every user turn is exactly the JSON payload that
-  ``app.services.rag_service`` sends at runtime: ``{"question": ..., "sources": [...]}``
-  with up to 4 retrieved passages ({citation, text, status, note}).
-* **Grounded, extractive answers**: the three-section answer only quotes text that
-  is present in the gold passage and only cites the gold citation. Nothing is
-  invented; general advice paragraphs always carry the phrase "chưa đủ căn cứ".
-* **Learn to select**: the gold passage is mixed with distractor passages
-  (sibling clauses of the same article + random passages), in random order.
-* **Learn to abstain**: some examples contain no relevant passage (only
-  distractors, or no sources at all); the target is the fixed refusal.
-* **Honest split**: split by (document, article). Groups used by the hand-written
-  ``eval_cases.json`` are forced into validation so the final evaluation is held out.
-* Every generated answer is checked with the same citation gate used by the API.
-"""
+Train/validation are split by document and article. Evaluation articles are held
+out, and targets use the same prompt format and citation gate as inference."""
 import argparse
 import hashlib
 import json

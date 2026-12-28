@@ -1,8 +1,4 @@
-"""Local inference for this project's fine-tuned LoRA adapter.
-
-The base model alone is never used as the website's generation fallback. A
-trained adapter must exist before this service can generate an answer.
-"""
+"""Local inference with the configured Qwen model and LoRA adapter."""
 import asyncio
 import json
 import threading

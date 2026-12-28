@@ -1,7 +1,4 @@
-"""Interactive chatbot client; leaves the website unchanged.
-
-Start the backend, then run: python -m app.chat_cli --mode sources
-"""
+"""Command-line chat client. Run with python -m app.chat_cli --mode sources."""
 import argparse
 import json
 

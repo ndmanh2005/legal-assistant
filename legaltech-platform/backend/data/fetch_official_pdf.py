@@ -1,4 +1,4 @@
-"""Download and extract a source PDF published by the Government document portal."""
+"""Download official PDFs and extract their text with source metadata."""
 import hashlib
 from io import BytesIO
 import json

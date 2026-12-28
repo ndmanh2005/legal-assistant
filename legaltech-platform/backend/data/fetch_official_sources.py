@@ -1,11 +1,4 @@
-"""Fetch full-text legal sources published by the Vietnamese Government portal.
-
-The downloaded pages are the official full-text pages linked by
-vanban.chinhphu.vn. Only their h3/h4 article headings and paragraph text are
-kept; unrelated news, menus, and recommendations are excluded. Raw source
-HTML is not committed. The canonical URL and source HTML SHA-256 are recorded
-in each normalized JSON file for provenance.
-"""
+"""Download official legal texts and retain article boundaries and source metadata."""
 import hashlib
 import json
 import re

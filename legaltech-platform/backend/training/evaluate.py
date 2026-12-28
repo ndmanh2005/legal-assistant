@@ -1,14 +1,6 @@
-"""Paired base-vs-LoRA evaluation.
+"""Compare base and LoRA generation using gold passages and optional validation samples.
 
-Two test sets:
-1. ``eval_cases.json`` - hand-authored questions (their source articles are forced into the
-   validation split by prepare_sft, so they are never seen in training).
-2. ``--validation-sample N`` - N rows drawn from ``data/prepared/validation.jsonl`` (held-out
-   articles, same prompt format as runtime, with distractor passages and refusal cases).
-
-Metrics are transparent lexical proxies (exact citation, verbatim quote, refusal, citation gate),
-not an expert legal review.
-"""
+Citation and phrase metrics are automatic checks, not a legal expert review."""
 import argparse
 import hashlib
 import json

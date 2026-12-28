@@ -1,4 +1,4 @@
-"""Create a consistent, non-destructive SQLite backup using SQLite's backup API."""
+"""Consistent SQLite snapshots using the backup API."""
 import argparse
 import sqlite3
 from contextlib import closing

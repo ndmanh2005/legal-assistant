@@ -1,15 +1,7 @@
-"""Reproducible LoRA SFT for the Pháp Điển answer generator.
+"""Train a LoRA adapter with answer-only loss and token-weighted accumulation.
 
-* Runs on CUDA (Colab/Kaggle T4, local NVIDIA) with fp16/bf16 autocast, or on CPU (slow).
-* Loss is computed on the assistant answer only (prompt tokens masked with -100).
-* Writes ``<output_dir>/adapter`` + ``training_manifest.json`` - the exact files the backend
-  (``app/services/finetuned_generator.py``) requires before it enables chat.
-
-Examples::
-
-    python -m training.train_lora                                # GPU config (training/config.json)
-    python -m training.train_lora --config training/config.cpu.json   # CPU-only machine
-"""
+The output includes adapter weights, a training manifest and per-epoch metrics.
+Use --output-dir to keep separate experiments."""
 import argparse
 import hashlib
 import json

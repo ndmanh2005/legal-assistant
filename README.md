@@ -1,6 +1,8 @@
 # Pháp Điển — hệ thống tra cứu và hỏi đáp có dẫn nguồn
 
-Ứng dụng local gồm Next.js/React, FastAPI, PostgreSQL/pgvector hoặc SQLite demo, truy xuất RAG, LoRA trên Qwen2.5-0.5B-Instruct và tạo bản nháp Word. Giao diện web được giữ nguyên; dependency Next.js đã được cập nhật cùng nhánh 16.x.
+Ứng dụng local gồm Next.js/React, FastAPI, PostgreSQL/pgvector hoặc SQLite demo, truy xuất RAG, LoRA trên Qwen2.5-0.5B-Instruct và tạo bản nháp Word. Frontend sử dụng Next.js 16, React và TypeScript.
+
+Xem [kịch bản demo](DEMO.md) để chuẩn bị và trình bày ứng dụng.
 
 ## Chạy trên Windows
 
@@ -38,7 +40,7 @@ PostgreSQL tùy chọn: chạy `docker compose up -d db` trước backend. Nếu
 - `sources`: trích nguyên văn và nguồn, ghi rõ không sinh bằng AI.
 - `finetuned`: dùng model nền và adapter LoRA local; kiểm tra đầu ra trước khi phát. Không tự chuyển sang model nền hoặc API AI ngoài khi lỗi.
 - API hỗ trợ tối đa ba câu hỏi trước, ngày đối chiếu `as_of_date`, hỏi lại dữ kiện còn thiếu, hủy/timeout và kiểm tra citation.
-- Web cũ giữ các lượt hỏi độc lập. Dùng client dòng lệnh để demo hội thoại nhiều lượt mà không sửa web:
+- Giao diện web xử lý các lượt hỏi độc lập. Client dòng lệnh hỗ trợ ngữ cảnh nhiều lượt:
 
 ```powershell
 cd legaltech-platform/backend
@@ -85,7 +87,7 @@ cd legaltech-platform/backend
 .\.venv\Scripts\python.exe -m data.backup
 ```
 
-Lệnh tạo snapshot SQLite nhất quán vào `artifacts/backups`, không ghi đè nguồn hoặc backup có sẵn. Thư mục backup bị loại khỏi Git và Docker build context. Mặc định `CHAT_STORE_HISTORY=false`; bật lưu lịch sử chỉ khi đã chủ động xác định chính sách lưu trữ và truy cập.
+Lệnh tạo snapshot SQLite nhất quán vào `artifacts/backups`, không ghi đè nguồn hoặc backup có sẵn. Thư mục backup bị loại khỏi Git và Docker build context. Mặc định `CHAT_STORE_HISTORY=false`; cấu hình lưu trữ và quyền truy cập trước khi bật lịch sử chat.
 
 Xem [CHATBOT.md](legaltech-platform/backend/CHATBOT.md) và [TUTORIAL.md](legaltech-platform/TUTORIAL.md) để biết hợp đồng API, cấu hình và các giới hạn còn lại. Phạm vi hiện tại là đồ án/local demo; không tuyên bố sẵn sàng cung cấp dịch vụ tư vấn pháp lý công khai.
 

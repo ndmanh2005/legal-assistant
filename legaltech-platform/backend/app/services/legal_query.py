@@ -1,4 +1,4 @@
-"""Parse legal references without erasing Vietnamese d/đ distinctions."""
+"""Parse document references while preserving the distinction between d and đ."""
 import re
 import unicodedata
 from dataclasses import dataclass

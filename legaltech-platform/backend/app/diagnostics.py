@@ -1,7 +1,4 @@
-"""Inspect local project consistency without generating answers or exposing secrets.
-
-Usage: python -m app.diagnostics --mode sources
-"""
+"""Check database, model files and prepared training data. Run with python -m app.diagnostics."""
 import argparse
 import asyncio
 import hashlib

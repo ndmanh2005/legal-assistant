@@ -1,9 +1,4 @@
-"""Pack only what training needs into ``training/colab_bundle.zip`` (a few hundred KB).
-
-Upload that zip to the Colab/Kaggle notebook ``training/colab_train_lora.ipynb``.
-
-    python -m training.make_colab_bundle
-"""
+"""Bundle training code and source data for the Colab notebook."""
 import zipfile
 from pathlib import Path
 
