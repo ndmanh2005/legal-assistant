@@ -1,97 +1,86 @@
-# Chạy chatbot Pháp Điển
+# Chatbot: cấu hình và API
 
-Hướng dẫn cài đặt và vận hành trên máy cá nhân. Mã hiện tại: chunking legal-v3, SFT v5, citation gate v2. Frontend và backend được chạy bằng hai tiến trình riêng.
+Các lệnh dưới đây chạy tại thư mục `legaltech-platform/backend`.
 
-## Cài đặt và chạy
-
-Tại `legaltech-platform/backend`:
+## Khởi động
 
 ```powershell
 .\setup-chatbot.ps1
 .\run-chatbot.ps1 -Mode sources
 ```
 
-Để dùng LoRA local:
+Nếu PowerShell chặn script, dùng Python trong môi trường ảo đã cài:
+
+```powershell
+$env:PYTHONUTF8 = '1'
+$env:LLM_PROVIDER = 'demo'
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+`LLM_PROVIDER=demo` tương ứng chế độ trích nguồn, không gọi mô hình sinh. Chế độ `finetuned` cần mô hình nền và adapter LoRA theo cấu hình `.env`.
 
 ```powershell
 .\setup-chatbot.ps1 -WithModel -DownloadModel
 .\run-chatbot.ps1 -Mode finetuned
 ```
 
-Script cài đặt giữ `.env` có sẵn. Tùy chọn `-Python` nhận đường dẫn Python hợp lệ; môi trường đã kiểm tra dùng Python 3.12. CPU inference khóa phiên bản trong `training/requirements.cpu.lock.txt`; PyTorch CPU được cài riêng từ index chính thức. Nếu không có quyền chạy PowerShell script:
+Mô hình nền được tải vào cache của tài khoản chạy API. Trọng số không nằm trong repository; khi chuyển máy cần chuẩn bị lại tài nguyên. Backend không tự tải mô hình trong yêu cầu chat và không chuyển sang bộ sinh khác khi xảy ra lỗi.
 
-```powershell
-$env:PYTHONUTF8 = '1'
-$env:LLM_PROVIDER = 'demo'       # finetuned để dùng LoRA
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-`demo` là tên cấu hình tương thích của chế độ trích nguồn, không sinh bằng AI. `finetuned` chỉ nạp base đúng revision và adapter đã cấu hình, dùng file local; không chuyển sang base model hoặc API AI ngoài khi lỗi. Cache model thuộc tài khoản chạy API, không nằm trong folder dự án. Chuẩn bị lại bằng `python -m training.prepare_runtime` khi chuyển máy/tài khoản.
-
-`/health` hiển thị artifact, base cache, model loaded, phiên bản dữ liệu và evaluation lịch sử có khớp runtime hay không. `/ready` trả 200 khi DB/corpus và tài nguyên cần cho mode hiện tại sẵn có, hoặc 503 khi chưa đủ. Readiness không xác nhận câu trả lời đúng pháp lý.
-
-## Demo nhiều lượt qua terminal
+## Client dòng lệnh
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.chat_cli --mode sources
 ```
 
-`/new`: chủ đề mới; `/sources`: trích nguồn; `/lora`: LoRA; `/exit`: thoát. Ba câu hỏi trước được giữ trong RAM để gửi lại làm ngữ cảnh. Giao diện web gửi từng câu hỏi độc lập. Client dòng lệnh gửi kèm tối đa ba câu hỏi trước.
+Các lệnh: `/new` bắt đầu chủ đề mới, `/sources` chọn trích nguồn, `/lora` chọn LoRA, `/exit` thoát. Client giữ tối đa ba câu hỏi trước trong RAM để gửi làm ngữ cảnh. Giao diện web hiện gửi các lượt hỏi độc lập.
 
-Kịch bản: hỏi `Chạy quá tốc độ 15km/h bị phạt bao nhiêu?`, bổ sung `Xe máy, ngày 01/10/2026`, rồi mở nguồn để đối chiếu. Dùng `/new` trước khi chuyển sang vấn đề khác. Một câu ngoài kho như thủ tục ly hôn phải được từ chối nếu không có nguồn qua grading. Khi chuyển sang `/lora`, đầu ra không đạt gate vẫn bị chặn.
+## API hỏi đáp
 
-## API
-
-`POST /api/v1/chat/stream` vẫn nhận payload cũ chỉ có question. Ví dụ tùy chọn mới:
+`POST /api/v1/chat/stream`:
 
 ```json
 {
-  "question": "Còn khoản 4 thì sao?",
+  "question": "Khoản 4 Điều 97 Bộ luật Lao động quy định gì?",
   "mode": "sources",
   "as_of_date": "2026-10-01",
-  "previous_questions": ["Điều 97 Bộ luật Lao động quy định gì?"]
+  "previous_questions": []
 }
 ```
 
-Mode `sources` hoặc `finetuned`; bỏ qua thì theo cấu hình máy chủ. Tối đa ba câu hỏi trước, mỗi câu 3–2.000 ký tự. Không nhận session ID, đáp án hoặc citation do client khai. Ngày đối chiếu cũng có thể là một ngày đầy đủ, không mơ hồ trong câu hỏi. Bộ lọc chỉ loại văn bản bắt đầu hiệu lực sau mốc này, chưa kiểm chứng hết hiệu lực/sửa đổi.
+Chỉ `question` là bắt buộc. Mỗi câu dài 3–2.000 ký tự; `previous_questions` nhận tối đa ba câu. `mode` nhận `sources` hoặc `finetuned`, mặc định theo cấu hình máy chủ. `as_of_date` lọc các văn bản bắt đầu hiệu lực không muộn hơn ngày đối chiếu; chưa kiểm chứng đầy đủ sửa đổi và hết hiệu lực.
 
-SSE: `meta`, `node_progress`, `sources`, `citations`, `token`, `error`, `done`. `sources` là hit đã truy xuất; chỉ `citations` sau kiểm tra mới gắn với câu trả lời đã phát. Kết thúc thành công bằng done, lỗi bằng error. Mỗi nguồn có nội dung, metadata, hash tài liệu, hash chunk và retrieved_at để giữ snapshot.
+Phản hồi dùng SSE:
 
-## Dữ liệu và model hiện có
+| Sự kiện | Nội dung |
+|---|---|
+| `meta` | Chế độ, trạng thái truy xuất và cảnh báo |
+| `node_progress` | Tiến trình từng bước |
+| `sources` | Các trích đoạn tìm được |
+| `citations` | Các nguồn gắn với câu trả lời được phát |
+| `token` | Một phần nội dung phản hồi |
+| `done` | Hoàn tất yêu cầu |
+| `error` | Yêu cầu lỗi hoặc bản nháp bị chặn |
 
-- Kho seed và runtime đã nạp lại: 8 văn bản, 2.556 trích đoạn. Số lượng giảm vì các dòng dẫn được giữ cùng điểm con thay cho chunk dẫn rời; không bỏ văn bản nguồn. Có backup trước khi cập nhật.
-- SFT mới: `training/data/prepared-v5`, 6.081 train và 626 validation. Đây là mẫu theo khuôn, chưa có QA được chuyên gia pháp lý duyệt.
-- Adapter CPU cũ được giữ nguyên. Cảnh báo về prompt/chunking cũ là phần chất lượng model còn chưa xác nhận, cần được đánh giá lại khi thay prompt hoặc dữ liệu huấn luyện.
-- Retrieval development có 8 câu, hit@4 = 7/7 câu có căn cứ, MRR@4 = 0,786 và 1/1 câu ngoài kho trả 0 nguồn. Bộ đã dùng khi phát triển, không phải benchmark độc lập.
+Mỗi nguồn chứa nội dung, metadata, hash văn bản, hash trích đoạn và thời điểm truy xuất. Trong chế độ sinh, backend kiểm tra toàn bộ bản nháp trước khi phát các phần nội dung qua SSE.
 
-## Chuẩn bị train tiếp
+## Trạng thái và lưu trữ
+
+- `GET /health`: trạng thái dữ liệu, tài nguyên mô hình và phiên bản đánh giá.
+- `GET /ready`: trả 200 khi đủ tài nguyên phục vụ chế độ hiện tại, 503 khi thiếu. Trạng thái này không đo chất lượng câu trả lời.
+- `AUTO_INGEST_ON_STARTUP=true`: cập nhật các JSON nguồn khi hash thay đổi.
+- `CHAT_STORE_HISTORY=false`: không lưu lịch sử mới. Khi bật, chỉ lưu lượt hỏi/đáp thành công cùng snapshot nguồn.
+
+Tệp Word từ biểu mẫu được tạo trong RAM. Lệnh sao lưu SQLite: `python -m data.backup`.
+
+## Huấn luyện
 
 ```powershell
 .\.venv\Scripts\python.exe -m training.prepare_sft --output-dir training/data/prepared-v5
-.\.venv\Scripts\python.exe -m training.make_colab_bundle
-```
-
-Upload `training/colab_bundle.zip` vào `training/colab_train_lora.ipynb` trên GPU. Notebook chuẩn bị dataset bằng mã mới, rồi train/evaluate. Thời gian phụ thuộc GPU và độ dài nguồn. Adapter hiện có là bản thử nghiệm CPU; cấu hình GPU được cung cấp riêng.
-
-CPU thử nghiệm trong thư mục mới:
-
-```powershell
 .\.venv\Scripts\python.exe -m training.train_lora --config training/config.cpu.balanced.json --data-dir training/data/prepared-v5 --output-dir artifacts/legal-lora-v5 --device cpu --threads 4
 ```
 
-Trainer kiểm tra hash, nhóm train/validation, prompt, chunking và gate trước khi nạp model. Tích lũy gradient/validation loss được tính theo token đáp án; không ghi đè adapter sẵn có nếu thiếu `--overwrite-output`. Chỉ đổi FINETUNED_ADAPTER_PATH sau khi đã kiểm tra adapter mới.
+Cấu hình CPU giới hạn số mẫu theo tệp cấu hình. Dùng cấu hình GPU và notebook trong `training` cho các lượt lớn hơn. Trainer kiểm tra hash, nhóm dữ liệu, prompt và định dạng đáp án trước khi nạp mô hình. Loss tính trên token đáp án; tích lũy gradient được lấy trọng số theo số token được giám sát.
 
-## Chẩn đoán và sao lưu
+Adapter đã tồn tại được bảo vệ khỏi ghi đè; tùy chọn `--overwrite-output` cho phép ghi đè khi cần. Chỉ thay `FINETUNED_ADAPTER_PATH` sau khi đánh giá adapter mới.
 
-```powershell
-.\.venv\Scripts\python.exe -m app.diagnostics --mode finetuned
-.\.venv\Scripts\python.exe -m data.backup
-.\.venv\Scripts\python.exe -m training.evaluate_retrieval
-.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
-```
-
-Diagnostics không sinh đáp án hoặc in secret. Backup SQLite nhất quán, không ghi đè nguồn/backup đã có; nằm ở `artifacts/backups`, bị loại khỏi Git/Docker context. PostgreSQL dùng công cụ backup riêng của PostgreSQL; integration test yêu cầu `TEST_POSTGRES_URL` là DB test riêng.
-
-`AUTO_INGEST_ON_STARTUP=true` tự upsert các JSON chuẩn khi hash đổi; tắt nếu quản lý ingest riêng. `CHAT_STORE_HISTORY=false` mặc định không lưu lịch sử mới; không xóa lịch sử đã tồn tại. Khi bật lưu, chỉ ghi cặp hỏi/đáp thành công và snapshot citation. Nội dung biểu mẫu Word được tạo trong RAM.
-
-Xem [TUTORIAL.md](../TUTORIAL.md) để biết chi tiết thuật toán. Phạm vi hoàn thiện là bản đồ án local; phần kiểm chứng chất lượng sinh câu trả lời và rà soát pháp lý vẫn cần tiếp tục độc lập với các kiểm tra phần mềm.
+Kiến trúc và thuật toán được mô tả tại [ARCHITECTURE.md](../docs/ARCHITECTURE.md).

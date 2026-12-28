@@ -38,9 +38,7 @@ legaltech-platform/backend/training/evaluation/results/runtime-smoke*.json
 legaltech-platform/backend/training/evaluation/results/retrieval-bm25-before-reingest.json
 legaltech-platform/backend/training/evaluation/results/retrieval-v5.json
 
-# Personal handover material and editor/automation instructions
-/BAN_GIAO_DO_AN_2.md
-/bao_cao/
+# Editor settings
 **/AGENTS.md
 **/.idea/
 **/.vscode/

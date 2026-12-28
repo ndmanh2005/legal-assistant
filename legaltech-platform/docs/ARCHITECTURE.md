@@ -1,6 +1,6 @@
 # Kiến trúc và vận hành Pháp Điển
 
-Tài liệu mô tả mã hiện tại: chunking legal-v3, SFT v5 và citation gate v2. Các artifact train/evaluation cũ được giữ làm lịch sử, không tự xem là kết quả của mã mới.
+Phiên bản dữ liệu: chunking legal-v3, SFT v5 và citation gate v2. Kết quả huấn luyện và đánh giá được đối chiếu theo phiên bản ghi trong từng artifact.
 
 ## Luồng ứng dụng
 
@@ -59,7 +59,7 @@ Gate chưa kiểm chứng mọi kết luận pháp lý. Adapter CPU cũ có th�
 
 `prepare_sft.py` chia nhóm theo số hiệu và Điều, giữ các nhóm nguồn evaluation ngoài train. Distractor chỉ lấy từ cùng split; pool nhỏ không tạo vòng lặp vô hạn. Câu hỏi benchmark ngoài corpus bị loại khỏi train. QA curated phải có source_text thuộc đúng Điều/Khoản/Điểm và URL/trạng thái nguồn khớp JSON.
 
-Trước khi tải model, trainer kiểm tra hash file, phiên bản chunking/gate, hash prompt, trùng ID, chồng nhóm train/validation và định dạng/citation của target. Dữ liệu chủ yếu là QA sinh theo khuôn; không ghi nhận người rà soát giả.
+Trước khi tải model, trainer kiểm tra hash file, phiên bản chunking/gate, hash prompt, trùng ID, chồng nhóm train/validation và định dạng/citation của target. Dữ liệu chủ yếu là QA sinh theo khuôn, chưa được chuyên gia pháp lý rà soát.
 
 Loss chỉ tính trên token đáp án, prompt bị mask -100. Tích lũy gradient dùng tỷ lệ số token được giám sát của mỗi microbatch trên tổng token trong cửa sổ cập nhật; cửa sổ cuối ngắn vẫn có tổng trọng số 1. Validation loss cũng lấy trung bình theo token. Với AMP, bước optimizer bị bỏ qua do overflow không làm scheduler tiến lên. Loss không hữu hạn hoặc không có optimizer update thành công sẽ không được phát hành như một lượt train hợp lệ.
 
@@ -75,6 +75,6 @@ Trainer không ghi đè adapter sẵn có nếu chưa có `--overwrite-output`. 
 - `/health`: trạng thái; `/ready`: DB, dữ liệu và tài nguyên model đủ để phục vụ hay chưa, không phải xác nhận chất lượng đầu ra.
 - `python -m data.backup`: snapshot SQLite bằng API backup, đóng handle trước khi đổi tên trên Windows; không ghi đè nguồn/backup đã có.
 
-SQLite bật khóa ngoại ngay từ kết nối đầu tiên và có busy timeout. Kết nối DB có timeout, có thể cấm fallback bằng cấu hình. PostgreSQL integration chỉ dùng DB test riêng qua `TEST_POSTGRES_URL`. Dockerfile API khóa thư viện nhưng không tự cài/tải model LoRA; setup model local được hướng dẫn trong CHATBOT.md. Docker Compose hiện quản lý PostgreSQL, không tuyên bố đã triển khai toàn ứng dụng production.
+SQLite bật khóa ngoại ngay từ kết nối đầu tiên và có busy timeout. Kết nối DB có timeout, có thể cấm fallback bằng cấu hình. PostgreSQL integration chỉ dùng DB test riêng qua `TEST_POSTGRES_URL`. Dockerfile API khóa thư viện nhưng không tự cài/tải model LoRA; cấu hình mô hình được hướng dẫn trong [CHATBOT.md](../backend/CHATBOT.md). Docker Compose quản lý PostgreSQL.
 
 Mặc định không lưu lịch sử chat mới. Khi bật, chỉ lưu cặp hỏi/đáp thành công và snapshot citation; dữ liệu từ biểu mẫu Word được xuất trong RAM. Chưa triển khai đăng nhập/phân quyền, quản lý tenant và xác minh pháp lý bởi chuyên gia; những phần đó nằm ngoài phạm vi bản đồ án chạy trên máy.

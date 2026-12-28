@@ -1,12 +1,16 @@
-# Pháp Điển — hệ thống tra cứu và hỏi đáp có dẫn nguồn
+# Pháp Điển
 
-Ứng dụng local gồm Next.js/React, FastAPI, PostgreSQL/pgvector hoặc SQLite demo, truy xuất RAG, LoRA trên Qwen2.5-0.5B-Instruct và tạo bản nháp Word. Frontend sử dụng Next.js 16, React và TypeScript.
+Ứng dụng tra cứu và hỏi đáp pháp luật Việt Nam có trích dẫn nguồn, gồm giao diện Next.js, API FastAPI, kho văn bản và mô hình Qwen2.5-0.5B-Instruct với adapter LoRA.
 
-Xem [kịch bản demo](DEMO.md) để chuẩn bị và trình bày ứng dụng.
+## Yêu cầu
 
-## Chạy trên Windows
+- Python 3.11 trở lên; khuyến nghị Python 3.12.
+- Node.js 20.9 trở lên và pnpm.
+- PostgreSQL với pgvector nếu dùng cơ sở dữ liệu máy chủ. Chạy cục bộ có thể dùng SQLite đi kèm.
 
-Cần Python 3.11+ (môi trường kiểm tra: 3.12), Node.js 20.9+ và pnpm. Sau khi clone, mở thư mục `legaltech-platform`:
+## Cài đặt và chạy
+
+Từ thư mục gốc, mở PowerShell để cài và chạy backend:
 
 ```powershell
 cd legaltech-platform/backend
@@ -14,16 +18,7 @@ cd legaltech-platform/backend
 .\run-chatbot.ps1 -Mode sources
 ```
 
-Để cài thư viện inference và tải model nền đúng revision:
-
-```powershell
-.\setup-chatbot.ps1 -WithModel -DownloadModel
-.\run-chatbot.ps1 -Mode finetuned
-```
-
-Script cài đặt không ghi đè `.env` đã có. Nếu Python không có trong PATH, dùng `-Python` với đường dẫn executable hợp lệ. Nếu PowerShell chặn script, xem lệnh tương đương trong [CHATBOT.md](legaltech-platform/backend/CHATBOT.md).
-
-Terminal khác:
+Mở terminal khác để chạy frontend:
 
 ```powershell
 cd legaltech-platform/frontend
@@ -31,80 +26,86 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Web: http://127.0.0.1:3000. API: http://127.0.0.1:8000/docs. `GET /health` mô tả trạng thái; `GET /ready` kiểm tra tài nguyên DB/model và trả 503 nếu chưa đủ. Readiness không xác nhận chất lượng pháp lý.
+Website: http://127.0.0.1:3000. Tài liệu API: http://127.0.0.1:8000/docs. Để chạy frontend từ bản build, dùng `pnpm build` rồi `pnpm start` thay cho `pnpm dev`.
 
-PostgreSQL tùy chọn: chạy `docker compose up -d db` trước backend. Nếu chưa có PostgreSQL và cấu hình cho phép, backend dùng SQLite demo. Mặc định tự đối chiếu/nạp lại các JSON nguồn khi khởi động; upsert theo số hiệu và hash, không xóa tài liệu bổ sung của người dùng. Tắt bằng `AUTO_INGEST_ON_STARTUP=false` nếu quản lý ingest riêng.
+Script backend tạo môi trường ảo, cài thư viện, chuẩn bị cơ sở dữ liệu và giữ cấu hình `.env` đã có. Các biến cấu hình được mô tả trong hai tệp `.env.example`. Nếu cần PostgreSQL, chạy `docker compose up -d db` tại `legaltech-platform` trước khi khởi động API.
 
-## Chatbot
+## Chế độ chatbot
 
-- `sources`: trích nguyên văn và nguồn, ghi rõ không sinh bằng AI.
-- `finetuned`: dùng model nền và adapter LoRA local; kiểm tra đầu ra trước khi phát. Không tự chuyển sang model nền hoặc API AI ngoài khi lỗi.
-- API hỗ trợ tối đa ba câu hỏi trước, ngày đối chiếu `as_of_date`, hỏi lại dữ kiện còn thiếu, hủy/timeout và kiểm tra citation.
-- Giao diện web xử lý các lượt hỏi độc lập. Client dòng lệnh hỗ trợ ngữ cảnh nhiều lượt:
+- `sources`: trả trích đoạn nguyên văn và thông tin nguồn, không gọi mô hình sinh.
+- `finetuned`: truy xuất nguồn, tạo bản nháp bằng Qwen và LoRA, sau đó kiểm tra cấu trúc và nhãn trích dẫn.
+
+Chuẩn bị thư viện suy luận và tải mô hình nền:
 
 ```powershell
 cd legaltech-platform/backend
-.\.venv\Scripts\python.exe -m app.chat_cli --mode sources
+.\setup-chatbot.ps1 -WithModel -DownloadModel
+.\run-chatbot.ps1 -Mode finetuned
 ```
 
-## Dữ liệu và thuật toán
+Chế độ `finetuned` cần adapter tại đường dẫn được cấu hình. Trọng số adapter và mô hình nền không nằm trong repository. Khi thiếu tài nguyên hoặc đầu ra không đạt kiểm tra, hệ thống thông báo lỗi và giữ các nguồn đã tìm được.
 
-Kho seed: **8 văn bản / 2.556 trích đoạn**. Chia đoạn legal-v3 giữ dòng dẫn Điều/Khoản nhiều dòng và phân biệt điểm d với đ. SQLite dùng BM25; PostgreSQL dùng full-text search. Vector thực chỉ được dùng khi người vận hành chọn embedding Ollama/OpenAI; nhánh cosine kiểm tra đúng model và chuẩn hóa vector. Vector hash không được coi là tìm kiếm ngữ nghĩa. RRF, grading và reranking dùng cùng một luồng trong runtime và evaluation.
+Chi tiết cấu hình và API: [backend/CHATBOT.md](legaltech-platform/backend/CHATBOT.md).
 
-Citation snapshot có nội dung, metadata, hash tài liệu, hash trích đoạn và thời điểm truy xuất. Bộ lọc ngày chỉ loại nguồn có ngày hiệu lực bắt đầu sau mốc vụ việc; chưa chứng minh văn bản chưa bị sửa đổi hoặc hết hiệu lực.
+## Dữ liệu và phương pháp
 
-## Huấn luyện LoRA
+Kho SQLite gồm 8 nguồn và 2.556 trích đoạn. Mỗi đoạn lưu nội dung, địa chỉ điều/khoản/điểm và metadata văn bản. Nguồn đầu vào và giới hạn trích xuất được ghi trong [data/sources/README.md](legaltech-platform/backend/data/sources/README.md).
 
-Bộ mới ở `backend/training/data/prepared-v5`: **6.081 train / 626 validation**. Split theo văn bản và Điều, giữ câu hỏi evaluation ngoài train, xác minh hash/prompt/chunking/gate trước khi train. Các mẫu chủ yếu sinh theo khuôn, chưa được luật gia rà soát.
+SQLite dùng BM25; PostgreSQL dùng tìm kiếm toàn văn. Nhánh vectơ là tùy chọn khi cấu hình mô hình embedding thật. Kết quả được hợp nhất bằng RRF và xếp hạng lại theo độ bao phủ từ khóa cùng bộ lọc chủ đề. Embedding `mock` không tham gia tìm kiếm ngữ nghĩa.
+
+Kiến trúc và thuật toán: [docs/ARCHITECTURE.md](legaltech-platform/docs/ARCHITECTURE.md).
+
+## Huấn luyện và đánh giá
+
+Chuẩn bị bộ SFT V5 gồm 6.081 mẫu huấn luyện và 626 mẫu kiểm định:
 
 ```powershell
 cd legaltech-platform/backend
 .\.venv\Scripts\python.exe -m training.prepare_sft --output-dir training/data/prepared-v5
-.\.venv\Scripts\python.exe -m training.make_colab_bundle
 ```
 
-Dùng `training/colab_train_lora.ipynb` trên GPU; notebook chuẩn bị lại dataset bằng mã mới. Trainer đã sửa trọng số tích lũy gradient theo token được giám sát và xử lý cửa sổ cuối không đủ batch. Không ghi đè adapter cũ trừ khi có `--overwrite-output`; nên train vào thư mục artifact mới.
+Các cấu hình huấn luyện nằm trong `backend/training`. Notebook `colab_train_lora.ipynb` và lệnh `python -m training.make_colab_bundle` phục vụ môi trường Colab.
 
-Adapter CPU cũ được giữ nguyên. Chưa train lại GPU, chưa xác nhận toàn bộ đầu ra LoRA. Các số liệu generation lịch sử ở `training/evaluation/results/latest.json` không phải kết quả của dataset v5.
+Kết quả sinh tại `training/evaluation/results/latest.json` thuộc thí nghiệm CPU với 80 mẫu huấn luyện, 20 mẫu kiểm định và một epoch, trước bộ V5. Kết quả này chưa đạt tiêu chí kết hợp nội dung và nhãn nguồn. Bộ truy xuất phát triển có 8 câu; nguồn đích nằm trong top 4 ở 7/7 câu có căn cứ, MRR@4 đạt 0,786. Đây là bộ nhỏ đã dùng để điều chỉnh thuật toán, chưa phải đánh giá độc lập hay thẩm định pháp lý.
 
-## Kiểm tra kỹ thuật
+## Kiểm thử
+
+Backend:
 
 ```powershell
 cd legaltech-platform/backend
-.\.venv\Scripts\python.exe -m app.diagnostics --mode finetuned
 .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m app.diagnostics --mode sources
 .\.venv\Scripts\python.exe -m training.evaluate_retrieval
 ```
 
-Bộ retrieval phát triển hiện có 8 câu; top 4 tìm được nguồn gán nhãn cho 7/7 câu có căn cứ, MRR@4 = 0,786; một câu ngoài kho trả 0 nguồn. Đây là bộ nhỏ đã dùng để chỉnh thuật toán, không phải benchmark độc lập hoặc thẩm định pháp lý. PostgreSQL integration cần `TEST_POSTGRES_URL` trỏ tới DB test riêng; không dùng DB ứng dụng.
+Kiểm thử PostgreSQL cần biến `TEST_POSTGRES_URL` trỏ đến cơ sở dữ liệu kiểm thử riêng.
 
-Frontend: `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm audit --prod`.
-
-## Sao lưu và vận hành
+Frontend:
 
 ```powershell
-cd legaltech-platform/backend
-.\.venv\Scripts\python.exe -m data.backup
+cd legaltech-platform/frontend
+pnpm typecheck
+pnpm lint
+pnpm build
 ```
 
-Lệnh tạo snapshot SQLite nhất quán vào `artifacts/backups`, không ghi đè nguồn hoặc backup có sẵn. Thư mục backup bị loại khỏi Git và Docker build context. Mặc định `CHAT_STORE_HISTORY=false`; cấu hình lưu trữ và quyền truy cập trước khi bật lịch sử chat.
-
-Xem [CHATBOT.md](legaltech-platform/backend/CHATBOT.md) và [TUTORIAL.md](legaltech-platform/TUTORIAL.md) để biết hợp đồng API, cấu hình và các giới hạn còn lại. Phạm vi hiện tại là đồ án/local demo; không tuyên bố sẵn sàng cung cấp dịch vụ tư vấn pháp lý công khai.
-
-## Cấu trúc repository
+## Cấu trúc
 
 ```text
 legaltech-platform/
   backend/
-    app/          API, truy xuất, kiểm tra trích dẫn, inference
-    data/         Nguồn văn bản, chia đoạn, ingest và seed SQLite
-    training/     Chuẩn bị SFT, LoRA và đánh giá
+    app/          API, truy xuất và suy luận
+    data/         Thu thập, phân đoạn và lưu trữ văn bản
+    training/     Tạo SFT, huấn luyện LoRA và đánh giá
     tests/        Kiểm thử thuật toán và API
-  frontend/
-    src/          Giao diện Next.js
+  frontend/src/   Giao diện Next.js
+  docs/           Tài liệu kiến trúc
   docker-compose.yml
 ```
 
-## Phạm vi phiên bản mã nguồn
+## Phạm vi sử dụng
 
-Repository không chứa `.env`, môi trường ảo, cache, database lịch sử người dùng, backup hoặc dữ liệu SFT sinh tự động. Kho seed chỉ chứa văn bản pháp luật, không chứa lịch sử chat. Dữ liệu SFT được tái tạo bằng `training.prepare_sft`; adapter LoRA và model nền cần được huấn luyện/tải riêng theo hướng dẫn. Thư viện pháp luật có phạm vi giới hạn; nguồn mẫu hoặc lịch sử được ghi rõ và cần đối chiếu trước khi áp dụng.
+Dữ liệu có các phần trích và văn bản lịch sử, chưa bao quát đầy đủ pháp luật Việt Nam. Bộ lọc thời gian chưa mô hình hóa toàn bộ quan hệ sửa đổi, thay thế và chuyển tiếp. Kiểm tra trích dẫn xác nhận cấu trúc và nhãn nguồn, chưa xác nhận mọi nhận định pháp lý.
+
+Mặc định không lưu lịch sử chat mới. `.env`, môi trường ảo, dữ liệu SFT sinh tự động, trọng số và bản sao lưu được loại khỏi Git. Lệnh `python -m data.backup` tạo bản sao SQLite tại `backend/artifacts/backups`.
