@@ -2,6 +2,10 @@
 
 Kịch bản khoảng 5–7 phút, chạy trên máy cá nhân. Nên dùng chế độ trích nguồn cho phần trình diễn chính; chỉ chuyển sang LoRA khi cần giới thiệu mô hình thử nghiệm.
 
+## Mở nhanh trên Windows
+
+Sau khi đã cài môi trường, bấm đúp `DEMO-BACKEND.cmd`, rồi `DEMO-WEB.cmd` trong thư mục dự án. Giữ hai cửa sổ đang chạy và mở http://127.0.0.1:3000 trong Chrome. Để dừng, nhấn Ctrl+C ở từng cửa sổ. Backend mặc định chạy chế độ trích nguồn; dùng các lệnh bên dưới nếu muốn đổi chế độ.
+
 ## Chuẩn bị trước buổi demo
 
 Mở PowerShell tại thư mục dự án. Nếu đã cài môi trường trên máy này thì không cần chạy lại setup.
